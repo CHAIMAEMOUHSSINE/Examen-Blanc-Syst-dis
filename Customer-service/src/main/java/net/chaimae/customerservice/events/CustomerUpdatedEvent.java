@@ -1,4 +1,9 @@
 package net.chaimae.customerservice.events;
 
-public class CustomerUpdatedEvent {
-}
+public record CustomerUpdatedEvent(
+        String id,
+        String name,
+        String address,
+        String email,
+        String phone
+) {}
