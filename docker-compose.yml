@@ -1,0 +1,30 @@
+services:
+
+  axonserver:
+    image: axoniq/axonserver:2024.1.4
+    container_name: cqrs-axon-server
+    ports:
+      - "8024:8024"
+      - "8124:8124"
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+    volumes:
+      - axon-data:/axonserver/data
+      - axon-events:/axonserver/events
+
+  mysql:
+    image: mysql:8.4
+    container_name: cqrs-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3310:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  axon-data:
+  axon-events:
+  mysql-data:
